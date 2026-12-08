@@ -144,14 +144,13 @@ def is_latin_script(text):
     return (latin_count / total_alpha) > 0.8
 
 
-def generate_output_filename(city, theme_name, output_format):
+def generate_output_filename(city, theme_name, output_format, timestamp):
     """
     Generate unique output filename with city, theme, and datetime.
     """
     if not os.path.exists(POSTERS_DIR):
         os.makedirs(POSTERS_DIR)
 
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     city_slug = city.lower().replace(" ", "_")
     ext = output_format.lower()
     filename = f"{city_slug}_{theme_name}_{timestamp}.{ext}"
@@ -1041,9 +1040,11 @@ Examples:
         else:
             coords = get_coordinates(args.city, args.country)
 
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+
         for theme_name in themes_to_generate:
             THEME = load_theme(theme_name)
-            output_file = generate_output_filename(args.city, theme_name, args.format)
+            output_file = generate_output_filename(args.city, theme_name, args.format, timestamp)
             create_poster(
                 args.city,
                 args.country,
