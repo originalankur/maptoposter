@@ -230,6 +230,13 @@ python create_map_poster.py -c "Tokyo" -C "Japan" --all-themes
 | `copper_patina` | Oxidized copper aesthetic |
 | `monochrome_blue` | Single blue color family |
 
+### Custom Themes
+
+Additional themes are available from [maptoposter-themes](https://github.com/weisnobody/maptoposter-themes) which has been collected by another user.
+
+* The themes from there can be added to the `themes` directory to be available
+* Note that some of the themes in that repo have extended versions (custom fields) from a couple of the default themes above.
+
 ## Output
 
 Posters are saved to `posters/` directory with format:
