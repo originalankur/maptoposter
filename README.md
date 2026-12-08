@@ -79,6 +79,11 @@ python create_map_poster.py --city <city> --country <country> [options]
 | **OPTIONAL:** `--all-themes` | | Generate posters for all available themes | |
 | **OPTIONAL:** `--width` | `-W` | Image width in inches | 12 (max: 20) |
 | **OPTIONAL:** `--height` | `-H` | Image height in inches | 16 (max: 20) |
+| **OPTIONAL:** `--quality` | `-q` | Image Quality for PNG (low: 150 dpi, standard: 300 dpi, high: 600 dpi, ultra: 900 dpi) | standard |
+| **OPTIONAL:** `--mirror` | Specify OSM Overpass Mirror to use | default |
+| **OPTIONAL:** `--themes-dir` | Alternative location for themes | ./themes/ |
+| **OPTIONAL:** `--output-dir` | Specify the directory to save the posters |  ./posters/ |
+
 
 ### Multilingual Support - i18n
 
