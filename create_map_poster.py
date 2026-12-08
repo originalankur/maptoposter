@@ -850,6 +850,8 @@ Options:
   --distance, -d    Map radius in meters (default: 18000)
   --quality, -q     Image Quality for PNG (web: 72 dpi, low: 150 dpi, standard: 300 dpi (default), high: 600 dpi, ultra: 900 dpi)
   --mirror          Specify OSM Overpass Mirror to use
+  --themes-dir      Alternative location for themes (default ./themes/)
+  --output-dir      Specify the directory to save the posters (default ./posters/)
   --list-themes     List all available themes
 
 Distance guide:
@@ -871,8 +873,8 @@ Mirrors:
   africa:          Dresel Africa Data,
   oceania:         Dresel Oceania Data,
 
-Available themes can be found in the 'themes/' directory.
-Generated posters are saved to 'posters/' directory.
+Available themes can be found by default in the 'themes/' directory.
+Generated posters are saved by default to 'posters/' directory
 """)
 
 
@@ -1014,7 +1016,18 @@ Examples:
         choices=OSM_MIRRORS.keys(),
         help="OSM Overpass mirror (default: default)",
     )
-
+    parser.add_argument(
+        "--output-dir",
+        "-O",
+        default=POSTERS_DIR,
+        help="Directory to save posters into (default: ./posters)",
+    )
+    parser.add_argument(
+        "--themes-dir",
+        "-T",
+        default=THEMES_DIR,
+        help="Directory containing themes (default: ./themes)",
+    )
 
     args = parser.parse_args()
 
@@ -1045,6 +1058,9 @@ Examples:
             f"⚠ Height {args.height} exceeds the maximum allowed limit of 20. It's enforced as max limit 20."
         )
         args.height = 20.0
+
+    THEMES_DIR=args.themes_dir
+    OUTPUT_DIR=args.output_dir
 
     available_themes = get_available_themes()
     if not available_themes:
