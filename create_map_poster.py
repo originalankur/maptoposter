@@ -830,7 +830,7 @@ Options:
   --theme, -t       Theme name (default: terracotta)
   --all-themes      Generate posters for all themes
   --distance, -d    Map radius in meters (default: 18000)
-  --quality, -q     Image Quality for PNG (low: 150 dpi, standard: 300 dpi (default), high: 600 dpi, ultra: 900 dpi)
+  --quality, -q     Image Quality for PNG (web: 72 dpi, low: 150 dpi, standard: 300 dpi (default), high: 600 dpi, ultra: 900 dpi)
   --list-themes     List all available themes
 
 Distance guide:
