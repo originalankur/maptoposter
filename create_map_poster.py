@@ -163,14 +163,13 @@ def is_latin_script(text):
     return (latin_count / total_alpha) > 0.8
 
 
-def generate_output_filename(city, theme_name, output_format):
+def generate_output_filename(city, theme_name, output_format, timestamp):
     """
     Generate unique output filename with city, theme, and datetime.
     """
     if not os.path.exists(POSTERS_DIR):
         os.makedirs(POSTERS_DIR)
 
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     city_slug = city.lower().replace(" ", "_")
     ext = output_format.lower()
     filename = f"{city_slug}_{theme_name}_{timestamp}.{ext}"
@@ -507,6 +506,7 @@ def create_poster(
     output_format,
     width=12,
     height=16,
+    quality="standard",
     country_label=None,
     name_label=None,
     display_city=None,
@@ -528,6 +528,7 @@ def create_poster(
         output_format: File format ('png', 'svg', or 'pdf')
         width: Poster width in inches (default: 12)
         height: Poster height in inches (default: 16)
+        quality: Poster quality (default: standard, web, low, standard, high, ultra)
         country_label: Optional override for country text on poster
         _name_label: Optional override for city name (unused, reserved for future use)
 
@@ -783,7 +784,16 @@ def create_poster(
 
     # DPI matters mainly for raster formats
     if fmt == "png":
-        save_kwargs["dpi"] = 300
+        if quality == "web":
+            save_kwargs["dpi"] = 72
+        elif quality == "low":
+            save_kwargs["dpi"] = 150
+        elif quality == "high":
+            save_kwargs["dpi"] = 600
+        elif quality == "ultra":
+            save_kwargs["dpi"] = 900
+        else:
+            save_kwargs["dpi"] = 300
 
     plt.savefig(output_file, format=fmt, **save_kwargs)
 
@@ -838,6 +848,7 @@ Options:
   --theme, -t       Theme name (default: terracotta)
   --all-themes      Generate posters for all themes
   --distance, -d    Map radius in meters (default: 18000)
+  --quality, -q     Image Quality for PNG (web: 72 dpi, low: 150 dpi, standard: 300 dpi (default), high: 600 dpi, ultra: 900 dpi)
   --mirror          Specify OSM Overpass Mirror to use
   --list-themes     List all available themes
 
@@ -990,12 +1001,20 @@ Examples:
         help="Output format for the poster (default: png)",
     )
     parser.add_argument(
+        "--quality",
+        "-Q",
+        default="standard",
+        choices=["web", "low", "standard", "high", "ultra"],
+        help="Output quality for the poster (default: standard)",
+    )
+    parser.add_argument(
         "--mirror",
         "-M",
         default="default",
         choices=OSM_MIRRORS.keys(),
         help="OSM Overpass mirror (default: default)",
     )
+
 
     args = parser.parse_args()
 
@@ -1066,9 +1085,11 @@ Examples:
         else:
             coords = get_coordinates(args.city, args.country)
 
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+
         for theme_name in themes_to_generate:
             THEME = load_theme(theme_name)
-            output_file = generate_output_filename(args.city, theme_name, args.format)
+            output_file = generate_output_filename(args.city, theme_name, args.format, timestamp)
             create_poster(
                 args.city,
                 args.country,
@@ -1078,6 +1099,7 @@ Examples:
                 args.format,
                 args.width,
                 args.height,
+                args.quality,
                 country_label=args.country_label,
                 display_city=args.display_city,
                 display_country=args.display_country,
