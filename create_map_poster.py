@@ -49,6 +49,25 @@ FILE_ENCODING = "utf-8"
 
 FONTS = load_fonts()
 
+# https://wiki.openstreetmap.org/wiki/Overpass_API
+OSM_MIRRORS = {
+    "default": "https://overpass-api.de/api",
+    "fossgis": "https://overpass-api.de/api",
+    # Private.coffeee https://overpass.private.coffee/
+    "coffee": "https://overpass.private.coffee/api",
+    # VK Maps https://maps.mail.ru/osm/tools/overpass/
+    "mail_ru": "https://maps.mail.ru/osm/tools/overpass/api",
+    "vk_maps": "https://maps.mail.ru/osm/tools/overpass/api",
+    # https://ovp.dresel.systems/
+    # data is segmented by continent, so need to specify correct one base on location
+    "europe":          "https://ovp.dresel.systems/api",
+    "north_america":   "https://ovp.dresel.systems/api-na",
+    "central_america": "https://ovp.dresel.systems/api-ca",
+    "south_america":   "https://ovp.dresel.systems/api-sa",
+    "asia":            "https://ovp.dresel.systems/api-as",
+    "africa":          "https://ovp.dresel.systems/api-af",
+    "oceania":         "https://ovp.dresel.systems/api-oc",
+}
 
 def _cache_path(key: str) -> str:
     """
@@ -819,12 +838,27 @@ Options:
   --theme, -t       Theme name (default: terracotta)
   --all-themes      Generate posters for all themes
   --distance, -d    Map radius in meters (default: 18000)
+  --mirror          Specify OSM Overpass Mirror to use
   --list-themes     List all available themes
 
 Distance guide:
   4000-6000m   Small/dense cities (Venice, Amsterdam old center)
   8000-12000m  Medium cities, focused downtown (Paris, Barcelona)
   15000-20000m Large metros, full city view (Tokyo, Mumbai)
+
+Mirrors:
+  default:         Main Instance (FOSSGIS)
+  fossgis:         Main Instance (FOSSGIS)
+  coffee:          Private.Coffee,
+  mail_ru:         VK Maps (mail.ru)
+  vk_maps:         VK Maps (mail.ru)
+  europe:          Dresel Europe Data
+  north_america:   Dresel North America Data,
+  central_america: Dresel Central America Data,
+  south_america:   Dresel South America Data,
+  asia:            Dresel Asia Data,
+  africa:          Dresel Africa Data,
+  oceania:         Dresel Oceania Data,
 
 Available themes can be found in the 'themes/' directory.
 Generated posters are saved to 'posters/' directory.
@@ -955,6 +989,13 @@ Examples:
         choices=["png", "svg", "pdf"],
         help="Output format for the poster (default: png)",
     )
+    parser.add_argument(
+        "--mirror",
+        "-M",
+        default="default",
+        choices=OSM_MIRRORS.keys(),
+        help="OSM Overpass mirror (default: default)",
+    )
 
     args = parser.parse_args()
 
@@ -999,6 +1040,10 @@ Examples:
             print(f"Available themes: {', '.join(available_themes)}")
             sys.exit(1)
         themes_to_generate = [args.theme]
+
+    if args.mirror and args.mirror in OSM_MIRRORS:
+        print(f"Using Mirror: {OSM_MIRRORS[args.mirror]}")
+        ox.settings.overpass_url = OSM_MIRRORS[args.mirror]
 
     print("=" * 50)
     print("City Map Poster Generator")
