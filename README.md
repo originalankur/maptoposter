@@ -2,6 +2,8 @@
 
 Generate beautiful, minimalist map posters for any city in the world.
 
+[Try Cityprint](https://cityprint-studio.pages.dev/), a community-built browser demo that lets you customize a map poster and download it as PNG or SVG.
+
 <img src="posters/singapore_neon_cyberpunk_20260118_153328.png" width="250">
 <img src="posters/dubai_midnight_blue_20260118_140807.png" width="250">
 
